@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Exam Result</title>
+</head>
+
+<form method="POST" action="er1ucompute">
+    {% csrf_token %}
+    <table border="1">
+        <tr>
+            <td>Roll no.</td>
+            <td><input type="number" name="numrno" placeholder="0" value="{{rno}}" ></td>
+        </tr>
+        <tr>
+            <td>Student Name</td>
+            <td><input type="text" name="tbxsname" placeholder="Unknown" value="{{sname}}"></td>
+        </tr>
+        <tr>
+            <td>Mark-1</td>
+            <td><input type="number" name="numm1" step="any" placeholder="0.0" value="{{m1}}"></td>
+        </tr>
+        <tr>
+            <td>Mark-2</td>
+            <td><input type="number" name="numm2" step="any" placeholder="0.0" value="{{m2}}"></td>
+        </tr>
+        <tr>
+            <td>Total</td>
+            <td><input type="number" placeholder="0.0" value="{{total}}" readonly="readonly"></td>
+        </tr>
+        <tr>
+            <td>Average</td>
+            <td><input type="number" placeholder="0.0" value="{{avg}}" readonly="readonly"></td>
+        </tr>
+        <tr>
+            <td>Result</td>
+            <td><input type="text" placeholder="Fail" value="{{result}}" readonly="readonly"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="Cancel" onclick="location.href='/';"></td>
+            <td><input type="submit" value="Find"></td>
+        </tr>
+    </table>
+</form>
+
+<h6>Author:<span style="color: lightseagreen;">{{author}}</span></h6>
